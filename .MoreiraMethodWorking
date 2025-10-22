@@ -1,0 +1,51 @@
+-- Serviços
+local Players = game:GetService("Players")
+local TeleportService = game:GetService("TeleportService")
+local TweenService = game:GetService("TweenService")
+
+-- ID do jogo de destino (servidor público)
+local DESTINATION_PLACE_ID = 109983668079237
+
+-- Interface
+local player = Players.LocalPlayer
+local screenGui = Instance.new("ScreenGui", player:WaitForChild("PlayerGui"))
+screenGui.Name = "LoadingScreen"
+screenGui.ResetOnSpawn = false
+
+local loadingFrame = Instance.new("Frame", screenGui)
+loadingFrame.Size = UDim2.new(0.5, 0, 0.2, 0)
+loadingFrame.Position = UDim2.new(0.25, 0, 0.4, 0)
+loadingFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+loadingFrame.BorderSizePixel = 0
+
+local loadingText = Instance.new("TextLabel", loadingFrame)
+loadingText.Size = UDim2.new(1, 0, 0.3, 0)
+loadingText.Position = UDim2.new(0, 0, 0, 0)
+loadingText.Text = "Loading Moreira Method"
+loadingText.TextColor3 = Color3.fromRGB(255, 255, 255)
+loadingText.BackgroundTransparency = 1
+loadingText.Font = Enum.Font.SourceSansBold
+loadingText.TextScaled = true
+
+local loadingBarBackground = Instance.new("Frame", loadingFrame)
+loadingBarBackground.Size = UDim2.new(1, 0, 0.5, 0)
+loadingBarBackground.Position = UDim2.new(0, 0, 0.5, 0)
+loadingBarBackground.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+loadingBarBackground.BorderSizePixel = 0
+
+local loadingBar = Instance.new("Frame", loadingBarBackground)
+loadingBar.Size = UDim2.new(0, 0, 1, 0)
+loadingBar.Position = UDim2.new(0, 0, 0, 0)
+loadingBar.BackgroundColor3 = Color3.fromRGB(0, 170, 255)
+loadingBar.BorderSizePixel = 0
+
+-- Animação da barra de carregamento
+local tweenInfo = TweenInfo.new(5, Enum.EasingStyle.Linear, Enum.EasingDirection.Out)
+local tween = TweenService:Create(loadingBar, tweenInfo, {Size = UDim2.new(1, 0, 1, 0)})
+
+tween:Play()
+
+-- Quando terminar, teleporta
+tween.Completed:Connect(function()
+    TeleportService:Teleport(DESTINATION_PLACE_ID, player)
+end)
